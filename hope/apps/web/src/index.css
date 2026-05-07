@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Luxury Dark Theme by Default */
+    --background: 0 0% 4%; /* #0a0a0a */
+    --foreground: 40 20% 97%; /* Light Cream */
+    
+    --card: 0 0% 0%; /* Deep Black */
+    --card-foreground: 40 20% 97%;
+    
+    --popover: 0 0% 4%;
+    --popover-foreground: 40 20% 97%;
+    
+    --primary: 43 65% 60%; /* Warm Gold/Champagne */
+    --primary-foreground: 0 0% 4%;
+    
+    --secondary: 0 0% 10%; /* Dark Charcoal */
+    --secondary-foreground: 40 20% 97%;
+    
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+    
+    --accent: 43 40% 20%; /* Subtle warm lighting shadow/bg */
+    --accent-foreground: 43 65% 60%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 20% 97%;
+    
+    --border: 0 0% 12%; /* Subtle dark gray */
+    --input: 0 0% 12%;
+    --ring: 43 65% 60%;
+    
+    --radius: 0rem; /* Editorial sharp edges */
+  }
+
+  .dark {
+    /* Ensure it remains dark if a library toggles it */
+    --background: 0 0% 4%;
+    --foreground: 40 20% 97%;
+    --card: 0 0% 0%;
+    --card-foreground: 40 20% 97%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 40 20% 97%;
+    --primary: 43 65% 60%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 40 20% 97%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 43 40% 20%;
+    --accent-foreground: 43 65% 60%;
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
+    --ring: 43 65% 60%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: hsl(var(--background));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Manrope', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500; /* Slightly lighter for elegance */
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .noise-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .luxury-shadow-lg {
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px -10px hsla(43, 65%, 60%, 0.1);
+  }
+
+  .luxury-easing {
+    transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  
+  .glow-hover {
+    transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  
+  .glow-hover:hover {
+    box-shadow: 0 0 25px 0 hsla(43, 65%, 60%, 0.25);
+    border-color: hsla(43, 65%, 60%, 0.5);
+  }
+}
